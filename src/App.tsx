@@ -22,13 +22,45 @@ const Msg = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
 );
 
+const STORE_KEY = 'bbw-journey-v1';
+const INITIAL: State = { screen: 'intro', prev: [], p: 0, query: '', mode: 'onboard', qi: 0, on: {}, ci: {}, photos: {}, done: {}, checked: false, scanFound: false, sheet: 0 };
+
+function loadState(): State {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && P[saved.p]) return { ...INITIAL, ...saved, scanFound: false, sheet: 0 };
+  } catch { /* corrupt or unavailable storage: start fresh */ }
+  return INITIAL;
+}
+
+// Downscale to a JPEG data URL so photos survive a reload within storage limits.
+function toDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const src = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(src);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 export default class App extends Component<object, State> {
-  state: State = { screen: 'intro', prev: [], p: 0, query: '', mode: 'onboard', qi: 0, on: {}, ci: {}, photos: {}, done: {}, checked: false, scanFound: false, sheet: 0 };
+  state: State = loadState();
   t?: number; t2?: number;
 
   go(s: string) { this.setState(st => ({ screen: s, prev: [...st.prev, st.screen] })); window.scrollTo(0, 0); }
   componentDidUpdate(_: object, ps: State) {
     if (this.state.screen === 'scan' && ps.screen !== 'scan') { clearTimeout(this.t); this.t = window.setTimeout(() => this.setState({ scanFound: true }), 2400); }
+    const { scanFound: _f, sheet: _s, query: _q, ...keep } = this.state;
+    const toSave = keep.screen === 'scan' ? { ...keep, screen: 'activate' } : keep;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(toSave)); } catch { /* storage full: keep working in memory */ }
   }
   componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
   base() { const pr = P[this.state.p]; const q = pr.onboard.find((x: any) => x.id === 'm'); return this.state.on.m ?? q.def; }
@@ -65,7 +97,7 @@ export default class App extends Component<object, State> {
     const nv = cur ?? q.def;
     const slots = (q.slots || []).map((l: string, i: number) => {
       const k = s.mode + '_' + i;
-      return { label: l, has: !!s.photos[k], url: s.photos[k] || '', onFile: (e: ChangeEvent<HTMLInputElement>) => { const f = e.target.files && e.target.files[0]; if (f) { const u = URL.createObjectURL(f); this.setState(st => ({ photos: { ...st.photos, [k]: u } })); } } };
+      return { label: l, has: !!s.photos[k], url: s.photos[k] || '', onFile: (e: ChangeEvent<HTMLInputElement>) => { const f = e.target.files && e.target.files[0]; if (f) { toDataUrl(f).then(u => this.setState(st => ({ photos: { ...st.photos, [k]: u } }))).catch(() => {}); } } };
     });
     const hasPhoto = slots.some((x: any) => x.has);
     const ok = q.type === 'multi' ? (cur || []).length > 0 : q.type === 'single' ? !!cur : true;
