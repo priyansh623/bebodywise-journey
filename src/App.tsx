@@ -6,8 +6,11 @@ import { P, NOISE } from './data';
 type State = {
   screen: string; prev: string[]; p: number; query: string; mode: 'onboard' | 'checkin'; qi: number;
   on: Record<string, any>; ci: Record<string, any>; photos: Record<string, string>; done: Record<number, boolean>;
-  checked: boolean; scanFound: boolean; sheet: number; reminder?: boolean;
+  checked: boolean; scanFound: boolean; sheet: number; reminder?: boolean; setupStep?: number;
 };
+
+const SETUP_STEPS = ['Reading your answers', 'Saving your starting point', 'Building your daily routine', 'Preparing your 12 week timeline'];
+const SETUP_STEP_MS = 650;
 
 const Check = ({ w, sw }: { w: number; sw: number }) => (
   <svg width={w} height={w} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
@@ -53,16 +56,26 @@ function toDataUrl(file: File): Promise<string> {
 
 export default class App extends Component<object, State> {
   state: State = loadState();
-  t?: number; t2?: number;
+  t?: number; t2?: number; t3?: number;
 
   go(s: string) { this.setState(st => ({ screen: s, prev: [...st.prev, st.screen] })); window.scrollTo(0, 0); }
   componentDidUpdate(_: object, ps: State) {
     if (this.state.screen === 'scan' && ps.screen !== 'scan') { clearTimeout(this.t); this.t = window.setTimeout(() => this.setState({ scanFound: true }), 2400); }
-    const { scanFound: _f, sheet: _s, query: _q, ...keep } = this.state;
-    const toSave = keep.screen === 'scan' ? { ...keep, screen: 'activate' } : keep;
+    if (this.state.screen === 'setup' && ps.screen !== 'setup') {
+      clearTimeout(this.t3);
+      const tick = (i: number) => {
+        this.t3 = window.setTimeout(() => {
+          if (i < SETUP_STEPS.length) { this.setState({ setupStep: i + 1 }); tick(i + 1); }
+          else this.setState({ screen: 'home', prev: [], setupStep: 0 });
+        }, SETUP_STEP_MS);
+      };
+      tick(0);
+    }
+    const { scanFound: _f, sheet: _s, query: _q, setupStep: _u, ...keep } = this.state;
+    const toSave = keep.screen === 'scan' ? { ...keep, screen: 'activate' } : keep.screen === 'setup' ? { ...keep, screen: 'home' } : keep;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(toSave)); } catch { /* storage full: keep working in memory */ }
   }
-  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.t2); clearTimeout(this.t3); }
   base() { const pr = P[this.state.p]; const q = pr.onboard.find((x: any) => x.id === 'm'); return this.state.on.m ?? q.def; }
   hist() {
     const s = this.state, pr = P[s.p], b = this.base(), c = pr.metric.curve, uses = [null, 7, 6, 7];
@@ -129,7 +142,7 @@ export default class App extends Component<object, State> {
         if (sc === 'result' || (sc === 'progress' && s.prev.includes('result'))) return this.setState({ screen: 'home', prev: [] });
         this.setState(st => ({ screen: st.prev[st.prev.length - 1] || 'home', prev: st.prev.slice(0, -1) }));
       },
-      isIntro: sc === 'intro', isActivate: sc === 'activate', isScan: sc === 'scan', isQuiz: sc === 'quiz', isHome: sc === 'home', isGuide: sc === 'guide', isResult: sc === 'result', isProgress: sc === 'progress',
+      isIntro: sc === 'intro', isActivate: sc === 'activate', isScan: sc === 'scan', isQuiz: sc === 'quiz', isHome: sc === 'home', isGuide: sc === 'guide', isResult: sc === 'result', isProgress: sc === 'progress', isSetup: sc === 'setup', setupStep: s.setupStep || 0,
       introPoints: [{ n: 1, t: 'Activate your product.', d: 'Scan your pack and tell us about your concern.' }, { n: 2, t: 'Know what to expect.', d: 'You get clear steps and an honest timeline for results.' }, { n: 3, t: 'Check in every week.', d: 'Track real numbers and photos, and get advice on what to do next.' }],
       goActivate: () => this.go('activate'), goScan: () => { this.setState({ scanFound: false }); this.go('scan'); }, closeScan: () => this.setState({ screen: 'activate', scanFound: false }), confirmScan: () => pickP(0), scanFound: s.scanFound, scanning: !s.scanFound,
       query: s.query, onQuery: (e: ChangeEvent<HTMLInputElement>) => this.setState({ query: e.target.value }), listTitle: ql ? 'Search results' : 'From your recent orders', results: res.map((x: any) => ({ ...x, pick: () => pickP(x.i) })), noResults: !!ql && !res.length,
@@ -138,7 +151,7 @@ export default class App extends Component<object, State> {
       nextBg: ok ? '#00589B' : '#A9BED3', nextLabel,
       nextQ: () => {
         if (!ok) return; if (!last) { this.setState({ qi: s.qi + 1 }); return window.scrollTo(0, 0); }
-        if (s.mode === 'onboard') this.setState({ screen: 'home', prev: [] }); else this.setState({ checked: true, screen: 'result', prev: ['home'] }); window.scrollTo(0, 0);
+        if (s.mode === 'onboard') this.setState({ screen: 'setup', prev: [], setupStep: 0 }); else this.setState({ checked: true, screen: 'result', prev: ['home'] }); window.scrollTo(0, 0);
       },
       prod: { ...pr, expectV: pr.expect.map((e: any, i: number) => ({ ...e, dot: i === 0 ? '#00589B' : '#9FBCD9' })) }, week, day, journeyPct: (day / 84 * 100) + '%',
       checkinDue: !s.checked, checkinDone: s.checked, advice: this.advice(), ciCount: pr.checkin.length,
@@ -502,6 +515,27 @@ export default class App extends Component<object, State> {
             <div onClick={v.openExpert} style={css('display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #E6E9EE;border-radius:16px;cursor:pointer')}>
               <div style={css('width:40px;height:40px;border-radius:10px;background:#EAF2F9;color:#00589B;display:flex;align-items:center;justify-content:center;flex-shrink:0')}><Msg /></div>
               <div style={css('flex:1;font-size:14px;line-height:1.4')}><b>Share this report with a doctor.</b> They will see your numbers and photos before the call.</div>
+            </div>
+          </div>
+        )}
+
+        {v.isSetup && (
+          <div style={css('padding:56px 24px 24px;min-height:calc(100vh - 84px);display:flex;flex-direction:column;align-items:center;text-align:center')}>
+            <img src={v.prod.img} style={css('width:120px;height:120px;border-radius:22px;object-fit:cover;animation:pulse 1.6s ease-in-out infinite')} />
+            <div style={css('font-size:13px;font-weight:700;color:#00589B;letter-spacing:.5px;margin-top:28px')}>SETTING UP YOUR JOURNEY</div>
+            <div style={css("font-family:'Source Serif 4',serif;font-weight:600;font-size:26px;line-height:1.22;color:#14325A;margin-top:10px;text-wrap:balance")}>We are building a plan around your answers.</div>
+            <div style={css('font-size:15px;line-height:1.5;color:#6B6B6B;margin-top:8px')}>This only takes a moment.</div>
+            <div style={css('width:100%;height:8px;border-radius:4px;background:#EAF2F9;overflow:hidden;margin-top:28px')}><div style={{ ...css('height:8px;background:#00589B;transition:width .6s ease'), width: (v.setupStep / SETUP_STEPS.length * 100) + '%' }} /></div>
+            <div style={css('width:100%;display:flex;flex-direction:column;gap:10px;margin-top:20px;text-align:left')}>
+              {SETUP_STEPS.map((label, i) => {
+                const done = i < v.setupStep, active = i === v.setupStep;
+                return (
+                  <div key={label} style={{ ...css('display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;transition:border-color .3s,background .3s'), border: '1.5px solid ' + (done || active ? '#00589B' : '#E3E7EC'), background: done ? '#F2F7FC' : '#fff' }}>
+                    <div style={{ ...css('width:22px;height:22px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .3s'), border: '2px solid ' + (done || active ? '#00589B' : '#C4CBD4'), background: done ? '#00589B' : '#fff', animation: active ? 'pulse 1.2s ease-in-out infinite' : undefined }}><Check w={13} sw={4} /></div>
+                    <div style={{ ...css('font-size:16px;font-weight:500;flex:1;line-height:1.35'), color: done || active ? '#1C1C1C' : '#8A8A8A' }}>{label}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
