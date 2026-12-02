@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;background:#EEF0F3;font-family:Satoshi,Inter,sans-serif;color:#1C1C1C;-webkit-font-smoothing:antialiased}a{color:#00589B}a:hover{color:#00467C}*{box-sizing:border-box}button,input{font-family:inherit}@keyframes scanline{0%{top:8%}50%{top:88%}100%{top:8%}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}</style>
+</helmet>
+<div style="max-width:430px;margin:0 auto;min-height:100vh;background:#fff;position:relative;padding-bottom:84px;box-shadow:0 0 40px rgba(0,0,0,.06)">
+
+<sc-if value="{{ showHeader }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;position:sticky;top:0;background:#fff;z-index:5">
+  <div style="font-size:26px;font-weight:700;letter-spacing:-.3px">My Journey</div>
+  <div style="display:flex;gap:20px;align-items:center;color:#1C1C1C">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+<div style="position:sticky;top:0;background:#fff;z-index:5">
+<div style="display:flex;align-items:center;gap:8px;padding:14px 16px 12px;border-bottom:1px solid #F0F0F0">
+  <button onClick="{{ back }}" style="width:36px;height:36px;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#1C1C1C"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+  <div style="font-size:19px;font-weight:700;flex:1">{{ backTitle }}</div>
+  <div style="font-size:14px;color:#6B6B6B;font-weight:500">{{ backMeta }}</div>
+</div>
+<sc-if value="{{ showSteps }}" hint-placeholder-val="{{ false }}">
+<div style="height:4px;background:#EEF1F4"><div style="height:4px;background:#00589B;transition:width .3s;width:{{ stepPct }}"></div></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+<div style="padding:4px 16px 0">
+  <div style="border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#6A8CB8 0%,#C9D7EA 62%,#EEF3F9 100%);padding:40px 24px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div style="font-family:'Source Serif 4',serif;font-size:15px;letter-spacing:1.5px;color:#14243A">YOUR PRODUCT COMPANION</div>
+    <div style="font-family:'Source Serif 4',serif;font-weight:600;font-size:30px;line-height:1.18;color:#fff;margin:10px 0 0;text-wrap:balance">Real results take time, and we will be with you the whole way.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px;padding:24px 4px 8px">
+    <sc-for list="{{ introPoints }}" as="p" hint-placeholder-count="3">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="width:36px;height:36px;border-radius:10px;background:#EAF2F9;color:#00589B;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ p.n }}</div>
+        <div style="font-size:15px;line-height:1.45;color:#3A3A3A;padding-top:1px"><b style="color:#1C1C1C">{{ p.t }}</b> {{ p.d }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <button onClick="{{ goActivate }}" style="width:100%;margin-top:18px;height:54px;border:none;border-radius:12px;background:#00589B;color:#fff;font-size:18px;font-weight:700;cursor:pointer">Activate my product</button>
+  <div style="text-align:center;font-size:13px;color:#8A8A8A;margin-top:12px">It takes about two minutes to set up.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isActivate }}" hint-placeholder-val="{{ false }}">
+<div style="padding:20px 16px">
+  <div style="font-size:22px;font-weight:700">Find your product</div>
+  <div style="font-size:15px;color:#6B6B6B;margin-top:4px;line-height:1.45">Scan the code on your pack, or search for the product by name.</div>
+  <div onClick="{{ goScan }}" style="margin-top:18px;background:#00589B;border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;color:#fff">
+    <div style="width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 7v10"></path><path d="M12 7v10"></path><path d="M17 7v10"></path></svg></div>
+    <div style="flex:1"><div style="font-weight:700;font-size:17px">Scan QR code or barcode</div><div style="font-size:13px;opacity:.85;margin-top:2px">You will find it on the back of your pack.</div></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:#8A8A8A;font-size:13px"><div style="flex:1;height:1px;background:#ECECEC"></div>or search for it<div style="flex:1;height:1px;background:#ECECEC"></div></div>
+  <div style="display:flex;align-items:center;gap:10px;border:1.5px solid #E1E5EA;border-radius:12px;padding:0 14px;height:52px;color:#6B6B6B">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+    <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Type a product name, like Hair Serum" style="flex:1;border:none;outline:none;font-size:16px;color:#1C1C1C;background:none"></input>
+  </div>
+  <div style="font-size:15px;font-weight:700;margin-top:22px">{{ listTitle }}</div>
+  <div style="display:flex;flex-direction:column;margin-top:6px">
+    <sc-for list="{{ results }}" as="p" hint-placeholder-count="4">
+      <div onClick="{{ p.pick }}" style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F2F2F2;cursor:pointer">
+        <img src="{{ p.img }}" style="width:64px;height:64px;object-fit:cover;border-radius:10px"></img>
+        <div style="flex:1;min-width:0"><div style="color:#00589B;font-size:13px">{{ p.concern }}</div><div style="font-weight:700;font-size:15px;margin-top:2px">{{ p.name }}</div><div style="font-size:12px;color:#8A8A8A;margin-top:3px">{{ p.ordered }}</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#F3F2EB;border-radius:14px;padding:16px;font-size:14px;line-height:1.5;color:#4A4A4A;margin-top:8px">We could not find a product with that name. Try the name printed on the front of your pack, or scan the code instead.</div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;max-width:430px;margin:0 auto;background:#0E1622;z-index:20;display:flex;flex-direction:column;color:#fff">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 16px">
+    <button onClick="{{ closeScan }}" style="width:40px;height:40px;border-radius:12px;border:none;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    <div style="font-weight:700;font-size:17px">Scan your pack</div>
+    <div style="width:40px"></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 32px">
+    <div style="position:relative;width:260px;height:260px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2B3A50,#121B28)">
+      <img src="assets/serum.png" style="position:absolute;inset:30px;width:200px;height:200px;object-fit:cover;opacity:.45;border-radius:10px"></img>
+      <div style="position:absolute;left:0;top:0;width:44px;height:44px;border-left:4px solid #fff;border-top:4px solid #fff;border-radius:20px 0 0 0"></div>
+      <div style="position:absolute;right:0;top:0;width:44px;height:44px;border-right:4px solid #fff;border-top:4px solid #fff;border-radius:0 20px 0 0"></div>
+      <div style="position:absolute;left:0;bottom:0;width:44px;height:44px;border-left:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 0 20px"></div>
+      <div style="position:absolute;right:0;bottom:0;width:44px;height:44px;border-right:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 20px 0"></div>
+      <div style="position:absolute;left:14px;right:14px;height:2px;background:#6FB2EE;box-shadow:0 0 12px #6FB2EE;animation:scanline 2.2s ease-in-out infinite"></div>
+    </div>
+    <div style="text-align:center;font-size:15px;line-height:1.5;opacity:.85">Point your camera at the QR code or barcode on the back of the pack. Hold it steady for a second.</div>
+  </div>
+  <sc-if value="{{ scanFound }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#fff;color:#1C1C1C;border-radius:22px 22px 0 0;padding:22px 18px 26px">
+    <div style="display:flex;align-items:center;gap:8px;color:#1E7B4F;font-weight:700;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>We found your product</div>
+    <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
+      <img src="assets/serum.png" style="width:68px;height:68px;border-radius:12px;object-fit:cover"></img>
+      <div><div style="color:#00589B;font-size:13px">Hair Thinning</div><div style="font-weight:700;font-size:16px">Advanced Hair Growth Serum</div><div style="font-size:12px;color:#8A8A8A;margin-top:2px">Batch BW2411 · Expires Oct 2027</div></div>
+    </div>
+    <button onClick="{{ confirmScan }}" style="width:100%;margin-top:18px;height:52px;border:none;border-radius:12px;background:#00589B;color:#fff;font-size:17px;font-weight:700;cursor:pointer">Yes, this is my product</button>
+  </div>
+  </sc-if>
+  <sc-if value="{{ scanning }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:0 16px 34px;display:flex;justify-content:center"><button onClick="{{ closeScan }}" style="background:none;border:none;color:#fff;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer">Type the product name instead</button></div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+<div style="padding:24px 16px">
+  <div style="font-size:13px;font-weight:700;color:#00589B;letter-spacing:.5px">{{ qv.section }}</div>
+  <div style="font-size:23px;font-weight:700;line-height:1.28;margin-top:6px;text-wrap:pretty">{{ qv.title }}</div>
+  <div style="font-size:15px;color:#6B6B6B;margin-top:6px;line-height:1.45">{{ qv.sub }}</div>
+
+  <sc-if value="{{ qv.isChoice }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px">
+    <sc-for list="{{ qOpts }}" as="o" hint-placeholder-count="4">
+      <div onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:12px;border:1.5px solid {{ o.border }};background:{{ o.bg }};cursor:pointer">
+        <div style="width:22px;height:22px;border-radius:{{ o.radius }};border:2px solid {{ o.ring }};background:{{ o.fill }};flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+        <div style="font-size:16px;font-weight:500;flex:1;line-height:1.35">{{ o.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ qv.isNum }}" hint-placeholder-val="{{ false }}">
+  <div style="margin-top:26px;border:1.5px solid #E3E7EC;border-radius:18px;padding:22px 18px;display:flex;align-items:center;justify-content:space-between">
+    <button onClick="{{ num.minus }}" style="width:52px;height:52px;border-radius:14px;border:none;background:#EAF2F9;color:#00589B;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+    <div style="text-align:center"><div style="font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1">{{ num.val }}</div><div style="font-size:14px;color:#6B6B6B;margin-top:6px">{{ num.unit }}</div></div>
+    <button onClick="{{ num.plus }}" style="width:52px;height:52px;border-radius:14px;border:none;background:#EAF2F9;color:#00589B;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+  </div>
+  <div style="display:flex;gap:10px;background:#F3F2EB;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:#4A4A4A;margin-top:14px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00589B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>{{ num.tip }}</span>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ qv.isPhoto }}" hint-placeholder-val="{{ false }}">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px">
+    <sc-for list="{{ slots }}" as="s" hint-placeholder-count="2">
+      <label style="display:flex;flex-direction:column;gap:8px;cursor:pointer">
+        <input type="file" accept="image/*" capture="environment" onChange="{{ s.onFile }}" style="display:none"></input>
+        <div style="aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:1.5px dashed #B9C8D8;background:repeating-linear-gradient(135deg,#F4F7FA 0 10px,#EBF0F5 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#00589B;position:relative">
+          <sc-if value="{{ s.has }}" hint-placeholder-val="{{ false }}"><img src="{{ s.url }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img></sc-if>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+          <div style="font-size:13px;font-weight:700">Take photo</div>
+        </div>
+        <div style="font-size:13px;line-height:1.4;color:#3A3A3A">{{ s.label }}</div>
+      </label>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#6B6B6B;line-height:1.5;margin-top:16px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    <span>Your photos are private and only visible to you. You can share them with a Be Bodywise doctor if you choose to.</span>
+  </div>
+  </sc-if>
+
+  <button onClick="{{ nextQ }}" style="width:100%;margin-top:28px;height:54px;border:none;border-radius:12px;background:{{ nextBg }};color:#fff;font-size:18px;font-weight:700;cursor:pointer">{{ nextLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div style="padding:4px 16px 24px;display:flex;flex-direction:column;gap:22px">
+  <div style="border:1px solid #E6E9EE;border-radius:18px;overflow:hidden">
+    <div style="display:flex;gap:14px;padding:14px;align-items:center">
+      <img src="{{ prod.img }}" style="width:84px;height:84px;object-fit:cover;border-radius:12px"></img>
+      <div style="flex:1;min-width:0">
+        <div style="display:inline-block;font-family:'Source Serif 4',serif;font-style:italic;font-size:14px;background:#E9E3FB;padding:2px 10px;border-radius:6px">Week {{ week }} of 12</div>
+        <div style="font-weight:700;font-size:17px;line-height:1.25;margin-top:6px">{{ prod.name }}</div>
+        <div style="color:#00589B;font-size:14px;margin-top:2px">{{ prod.concern }}</div>
+      </div>
+    </div>
+    <div style="padding:0 14px 14px">
+      <div style="height:8px;border-radius:4px;background:#EAF2F9;overflow:hidden"><div style="height:8px;background:#00589B;width:{{ journeyPct }}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#8A8A8A;margin-top:6px"><span>Day {{ day }}</span><span>Full results usually show by day 84</span></div>
+    </div>
+  </div>
+
+  <sc-if value="{{ checkinDue }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#F3F2EB;border-radius:20px;padding:22px 20px">
+    <div style="font-size:21px;font-weight:700;line-height:1.25">Your week {{ week }} check-in is ready.</div>
+    <div style="font-size:15px;color:#5E5E5E;margin-top:8px;line-height:1.5">It has {{ ciCount }} questions and takes about three minutes. Your answers and photos show how things are really changing.</div>
+    <button onClick="{{ goCheckin }}" style="width:100%;margin-top:16px;height:50px;border:none;border-radius:10px;background:#00589B;color:#fff;font-size:17px;font-weight:700;cursor:pointer">Start check-in</button>
+  </div>
+  </sc-if>
+  <sc-if value="{{ checkinDone }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ goResult }}" style="background:#EAF2F9;border-radius:20px;padding:18px 20px;cursor:pointer;display:flex;align-items:center;gap:12px">
+    <div style="flex:1"><div style="font-size:13px;color:#00589B;font-weight:700;letter-spacing:.4px">YOUR LATEST GUIDANCE</div><div style="font-size:17px;font-weight:700;margin-top:4px;line-height:1.3">{{ advice.title }}</div><div style="font-size:14px;color:#5E5E5E;margin-top:4px">Your next check-in opens in 7 days.</div></div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00589B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+  </div>
+  </sc-if>
+
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:21px;font-weight:700">Today's routine</div><div style="font-size:14px;color:#6B6B6B">{{ doneCount }} of {{ routineLen }} done</div></div>
+    <div style="font-size:13px;color:#8A8A8A;margin-top:3px">This is based on the usage instructions for your {{ prod.short }}.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+      <sc-for list="{{ routine }}" as="r" hint-placeholder-count="2">
+        <div onClick="{{ r.toggle }}" style="display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #E6E9EE;border-radius:14px;cursor:pointer">
+          <div style="width:26px;height:26px;border-radius:8px;border:2px solid {{ r.ring }};background:{{ r.fill }};display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+          <div style="flex:1"><div style="font-weight:700;font-size:15px">{{ r.t }}</div><div style="font-size:13px;color:#6B6B6B;margin-top:2px;line-height:1.4">{{ r.d }}</div></div>
+          <div style="font-size:12px;color:#6B6B6B;background:#F2F3F5;padding:4px 8px;border-radius:6px;font-weight:700">{{ r.when }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div onClick="{{ goGuide }}" style="border:1px solid #E6E9EE;border-radius:16px;padding:16px;cursor:pointer">
+      <div style="width:40px;height:40px;border-radius:10px;background:#EAF2F9;display:flex;align-items:center;justify-content:center;color:#00589B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+      <div style="font-weight:700;font-size:16px;margin-top:12px">How to use</div><div style="font-size:13px;color:#6B6B6B;margin-top:2px">See the steps and what to expect.</div>
+    </div>
+    <div onClick="{{ goProgress }}" style="border:1px solid #E6E9EE;border-radius:16px;padding:16px;cursor:pointer">
+      <div style="width:40px;height:40px;border-radius:10px;background:#EAF2F9;display:flex;align-items:center;justify-content:center;color:#00589B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"></path><path d="M16 7h6v6"></path></svg></div>
+      <div style="font-weight:700;font-size:16px;margin-top:12px">My progress</div><div style="font-size:13px;color:#6B6B6B;margin-top:2px">You have done {{ histCi }} check-ins.</div>
+    </div>
+  </div>
+
+  <div onClick="{{ openExpert }}" style="display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #E6E9EE;border-radius:16px;cursor:pointer">
+    <img src="assets/doc.png" style="width:60px;height:60px;border-radius:12px;object-fit:cover;object-position:top"></img>
+    <div style="flex:1"><div style="font-weight:700;font-size:15px">Do you have a question?</div><div style="font-size:13px;color:#6B6B6B;margin-top:2px;line-height:1.4">A Be Bodywise doctor can review your progress with you.</div></div>
+    <div style="font-size:14px;font-weight:700;color:#00589B;border:1.5px solid #00589B;border-radius:8px;padding:8px 12px">Talk now</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGuide }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 0 24px">
+  <div style="background:linear-gradient(180deg,#DCE5F0,#EEF3F8);display:flex;justify-content:center;padding:18px 0 0"><img src="{{ prod.img }}" style="width:220px;height:200px;object-fit:cover;object-position:center 30%"></img></div>
+  <div style="padding:18px 16px 0">
+    <div style="color:#00589B;font-size:14px">{{ prod.concern }}</div>
+    <div style="font-size:22px;font-weight:700;margin-top:2px">{{ prod.name }}</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><sc-for list="{{ prod.tags }}" as="t" hint-placeholder-count="2"><div style="background:#F2F3F5;color:#6B6B6B;font-weight:700;font-size:13px;padding:5px 10px;border-radius:6px">{{ t }}</div></sc-for></div>
+    <div style="font-size:19px;font-weight:700;margin-top:26px">How to use</div>
+    <div style="display:flex;flex-direction:column;margin-top:10px">
+      <sc-for list="{{ prod.steps }}" as="s" hint-placeholder-count="3">
+        <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #F0F0F0">
+          <div style="width:28px;height:28px;border-radius:8px;background:#00589B;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ s.n }}</div>
+          <div style="font-size:15px;line-height:1.45;padding-top:3px">{{ s.t }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size:19px;font-weight:700;margin-top:26px">What to expect</div>
+    <div style="display:flex;flex-direction:column;margin-top:12px;border-left:2px solid #D6E3EF;margin-left:8px">
+      <sc-for list="{{ prod.expectV }}" as="e" hint-placeholder-count="3">
+        <div style="position:relative;padding:0 0 18px 20px">
+          <div style="position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:3px;background:{{ e.dot }};border:2px solid #fff"></div>
+          <div style="font-family:'Source Serif 4',serif;font-style:italic;font-size:15px;color:#00589B">{{ e.w }}</div>
+          <div style="font-size:15px;margin-top:2px;line-height:1.45">{{ e.t }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#F3F2EB;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:#4A4A4A;margin-top:6px"><b>Good to know:</b> {{ prod.note }}</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<div style="padding:24px 16px;display:flex;flex-direction:column;gap:18px">
+  <div style="border-radius:22px;background:{{ advice.bg }};padding:24px 22px">
+    <div style="display:inline-block;font-family:'Source Serif 4',serif;font-style:italic;font-size:15px;background:#fff;padding:3px 10px;border-radius:6px">{{ advice.tag }}</div>
+    <div style="font-family:'Source Serif 4',serif;font-weight:600;font-size:26px;line-height:1.22;color:#14325A;margin-top:14px;text-wrap:balance">{{ advice.title }}</div>
+    <div style="font-size:15px;line-height:1.55;color:#3E4A58;margin-top:10px">{{ advice.body }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="border:1px solid #E6E9EE;border-radius:14px;padding:14px"><div style="font-size:12px;color:#6B6B6B">{{ metricLabel }}</div><div style="font-size:24px;font-weight:900;margin-top:4px">{{ lastM }}</div><div style="font-size:12px;color:{{ deltaColor }};font-weight:700;margin-top:2px">{{ deltaText }}</div></div>
+    <div style="border:1px solid #E6E9EE;border-radius:14px;padding:14px"><div style="font-size:12px;color:#6B6B6B">Used this week</div><div style="font-size:24px;font-weight:900;margin-top:4px">{{ lastUse }} of 7</div><div style="font-size:12px;color:#6B6B6B;font-weight:700;margin-top:2px">{{ prod.useWord }}</div></div>
+  </div>
+  <div style="font-size:18px;font-weight:700">What to do next</div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:-6px">
+    <sc-for list="{{ advice.steps }}" as="s" hint-placeholder-count="2">
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid #E6E9EE;border-radius:14px"><div style="width:8px;height:8px;border-radius:2px;background:#00589B;margin-top:7px;flex-shrink:0"></div><div style="font-size:15px;line-height:1.45">{{ s }}</div></div>
+    </sc-for>
+  </div>
+  <button onClick="{{ advice.cta }}" style="width:100%;height:54px;border:none;border-radius:12px;background:#00589B;color:#fff;font-size:18px;font-weight:700;cursor:pointer">{{ advice.ctaLabel }}</button>
+  <button onClick="{{ goProgress }}" style="width:100%;height:44px;border:none;background:none;color:#00589B;font-size:16px;font-weight:700;cursor:pointer;margin-top:-8px">See my progress</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+<div style="padding:20px 16px;display:flex;flex-direction:column;gap:24px">
+  <div>
+    <div style="font-family:'Source Serif 4',serif;font-weight:600;font-size:25px;line-height:1.25;color:#14325A;text-wrap:pretty">{{ pr.head }}</div>
+    <div style="font-size:15px;line-height:1.55;color:#4A4A4A;margin-top:8px">{{ pr.sub }}</div>
+  </div>
+
+  <div style="border:1px solid #E6E9EE;border-radius:18px;padding:18px 14px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 4px"><div style="font-weight:700;font-size:15px">{{ metricLabel }}</div><div style="font-size:12px;color:#6B6B6B">{{ pr.dir }}</div></div>
+    <div style="position:relative;margin-top:12px">
+      <svg viewBox="0 0 320 170" style="width:100%;display:block;overflow:visible">
+        <line x1="24" y1="20" x2="312" y2="20" stroke="#F0F2F5"></line><line x1="24" y1="80" x2="312" y2="80" stroke="#F0F2F5"></line><line x1="24" y1="140" x2="312" y2="140" stroke="#E3E7EC"></line>
+        <polygon points="{{ ch.band }}" fill="#EAF2F9"></polygon>
+        <polyline points="{{ ch.exp }}" fill="none" stroke="#9FBCD9" stroke-width="1.5" stroke-dasharray="4 4"></polyline>
+        <polyline points="{{ ch.line }}" fill="none" stroke="#00589B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <path d="{{ ch.dots }}" fill="#fff" stroke="#00589B" stroke-width="2.5"></path>
+        <text x="0" y="24" font-size="10" fill="#8A8A8A" font-family="Satoshi">{{ ch.top }}</text>
+        <text x="0" y="144" font-size="10" fill="#8A8A8A" font-family="Satoshi">{{ ch.bot }}</text>
+      </svg>
+      <div style="display:flex;justify-content:space-between;padding:6px 0 0 18px;font-size:11px;color:#8A8A8A">
+        <sc-for list="{{ ch.xl }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;font-size:12px;color:#6B6B6B;margin-top:12px;padding:0 4px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:3px;background:#00589B;border-radius:2px"></div>Your numbers</div>
+      <div style="display:flex;align-items:center;gap:6px"><div style="width:14px;height:10px;background:#EAF2F9;border-radius:2px"></div>Typical range for most users</div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:18px;font-weight:700">Your photos</div>
+    <div style="font-size:14px;color:#6B6B6B;margin-top:3px">Compare the same angle over time. Small changes are easier to see side by side.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+      <sc-for list="{{ compare }}" as="c" hint-placeholder-count="2">
+        <div>
+          <div style="aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(135deg,#F4F7FA 0 10px,#EBF0F5 10px 20px);position:relative;display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{ c.has }}" hint-placeholder-val="{{ false }}"><img src="{{ c.url }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></img></sc-if>
+            <div style="font-family:ui-monospace,monospace;font-size:11px;color:#7D8DA0;text-align:center;padding:0 10px">{{ c.ph }}</div>
+          </div>
+          <div style="font-size:13px;font-weight:700;margin-top:6px">{{ c.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:18px;font-weight:700">How regularly you used it</div>
+    <div style="font-size:14px;color:#6B6B6B;margin-top:3px">{{ pr.useLine }}</div>
+    <div style="display:flex;gap:8px;margin-top:14px;align-items:flex-end;height:70px">
+      <sc-for list="{{ useBars }}" as="u" hint-placeholder-count="4">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end">
+          <div style="width:100%;border-radius:6px 6px 3px 3px;background:{{ u.c }};height:{{ u.h }}"></div>
+          <div style="font-size:11px;color:#6B6B6B">{{ u.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background:#F3F2EB;border-radius:16px;padding:16px;font-size:14px;line-height:1.55;color:#4A4A4A"><b>A realistic view:</b> {{ prod.metric.honest }}</div>
+
+  <div onClick="{{ openExpert }}" style="display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #E6E9EE;border-radius:16px;cursor:pointer">
+    <div style="width:40px;height:40px;border-radius:10px;background:#EAF2F9;color:#00589B;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></div>
+    <div style="flex:1;font-size:14px;line-height:1.4"><b>Share this report with a doctor.</b> They will see your numbers and photos before the call.</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeExpert }}" style="position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:30"></div>
+<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-radius:22px 22px 0 0;z-index:31;padding:10px 18px 28px">
+  <div style="width:40px;height:4px;border-radius:2px;background:#DADDE2;margin:0 auto 16px"></div>
+  <sc-if value="{{ sheetPick }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="position:relative"><img src="assets/doc.png" style="width:72px;height:72px;border-radius:14px;object-fit:cover;object-position:top"></img><div style="position:absolute;left:4px;top:4px;background:#1E8A5B;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px">Online</div></div>
+      <div style="flex:1"><div style="font-size:13px;color:#00589B;font-weight:700">Be Bodywise Doctor</div><div style="font-size:18px;font-weight:700;margin-top:2px">Dr. Neha Suryawanshi</div><div style="font-size:13px;color:#6B6B6B;margin-top:2px">{{ prod.doctor }} · 14 years of experience</div></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#EAF2F9;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px;line-height:1.45;color:#26425F">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00589B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg>
+      <span>Your {{ histCi }} check-ins, photos and product details will be shared, so you will not need to explain everything again.</span>
+    </div>
+    <button onClick="{{ startCall }}" style="width:100%;margin-top:18px;height:54px;border:none;border-radius:12px;background:#00589B;color:#fff;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Talk now @ ₹30/min</button>
+    <button onClick="{{ startChat }}" style="width:100%;margin-top:10px;height:52px;border:1.5px solid #00589B;border-radius:12px;background:#fff;color:#00589B;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Send a free message</button>
+  </sc-if>
+  <sc-if value="{{ sheetCall }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0">
+      <img src="assets/doc.png" style="width:96px;height:96px;border-radius:20px;object-fit:cover;object-position:top;animation:pulse 1.6s ease-in-out infinite"></img>
+      <div style="font-size:19px;font-weight:700;margin-top:16px">{{ callTitle }}</div>
+      <div style="font-size:14px;color:#6B6B6B;margin-top:6px;line-height:1.5;max-width:300px">{{ callSub }}</div>
+      <button onClick="{{ closeExpert }}" style="width:100%;margin-top:22px;height:52px;border:none;border-radius:12px;background:#F2F3F5;color:#1C1C1C;font-size:16px;font-weight:700;cursor:pointer">{{ callBtn }}</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #ECECEC;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 14px;z-index:10">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#7A7A7A;font-size:12px"><img src="assets/nav-foryou.png" style="width:26px;height:26px;object-fit:contain"></img>For You</div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#7A7A7A;font-size:12px"><img src="assets/nav-shop.png" style="width:26px;height:26px;object-fit:contain"></img>Shop</div>
+  <div onClick="{{ goHomeTab }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#00589B;font-size:12px;font-weight:700;cursor:pointer"><div style="width:26px;height:26px;border-radius:7px;background:#00589B;display:flex;align-items:center;justify-content:center;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"></path><path d="M16 7h6v6"></path></svg></div>Journey</div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#7A7A7A;font-size:12px"><img src="assets/nav-doctors.png" style="width:26px;height:26px;object-fit:contain"></img>Doctors</div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#7A7A7A;font-size:12px"><img src="assets/lotion.png" style="width:26px;height:26px;object-fit:cover;border-radius:4px"></img>Urea Lotion</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const HAIR_ON=[
+{id:'where',type:'single',sec:'YOUR CONCERN',title:'Where do you notice the thinning most?',sub:'Look in a mirror with your hair parted in the middle.',opts:['Along my parting, which looks wider than before','At the crown, on the top of my head','Around my temples and front hairline','All over my scalp, evenly']},
+{id:'since',type:'single',sec:'YOUR CONCERN',title:'When did you first notice it?',sub:'A rough idea is enough.',opts:['In the last 3 months','3 to 6 months ago','6 to 12 months ago','More than a year ago']},
+{id:'m',type:'num',sec:'YOUR STARTING POINT',title:'About how many strands do you lose in one wash?',sub:'This becomes your starting number, so we can measure real change.',min:0,max:400,step:10,def:120,unit:'strands per wash',tip:'After your next wash, collect the hair from the drain, your towel and your comb, and count it roughly. Losing 50 to 100 strands a day is normal.'},
+{id:'trig',type:'multi',sec:'YOUR HEALTH',title:'Have any of these happened in the last 6 months?',sub:'These are common reasons for hair fall. Select all that apply.',opts:['I have been very stressed or slept poorly','I was pregnant or had a baby','I have PCOS or a thyroid condition','I followed a strict diet or lost weight quickly','I had a high fever or a long illness','None of these']},
+{id:'fam',type:'single',sec:'YOUR HEALTH',title:'Does anyone in your family have thinning hair?',sub:'Hair thinning often runs in families.',opts:['Yes, on my mother\'s side','Yes, on my father\'s side','Yes, on both sides','No, not that I know of']},
+{id:'scalp',type:'single',sec:'YOUR ROUTINE',title:'How does your scalp usually feel?',sub:'This helps us suggest how to apply the product.',opts:['It gets oily by the evening','It is dry or has flakes','It feels itchy or sensitive','It feels normal']},
+{id:'wash',type:'single',sec:'YOUR ROUTINE',title:'How often do you wash your hair?',opts:['Every day','Every 2 to 3 days','Once a week','Less than once a week']},
+{id:'photo',type:'photo',sec:'YOUR STARTING POINT',title:'Take your starting photos.',sub:'We will compare them with your future photos so you can see the real change, even when it is slow.',slots:['Top of your head, with your hair parted in the middle','Your front hairline, with your hair pulled back']}];
+const HAIR_SIDE={id:'side',type:'multi',sec:'HOW YOUR SCALP FEELS',title:'Did you notice any of these on your scalp this week?',sub:'Tell us about anything unusual, even if it was mild.',opts:['Itching that lasted more than a day','Redness or a burning feeling','Small bumps or pimples on the scalp','A lot more shedding than usual','None of these']};
+const HAIR_OBS={id:'obs',type:'multi',sec:'WHAT YOU NOTICED',title:'What have you noticed when you look closely?',sub:'Select everything you have seen this week.',opts:['I see fewer hairs on my pillow and comb','I can see short new hairs along my parting','My parting looks a little narrower','My ponytail feels thicker in my hand','I have not noticed any change yet']};
+const LIFE={id:'life',type:'multi',sec:'YOUR WEEK',title:'Did anything unusual happen this week?',sub:'Stress, sleep and illness can affect your results for a few weeks.',opts:['I was more stressed than usual','I slept less than 6 hours on most nights','I was unwell or had a fever','I changed my diet or skipped meals','Nothing unusual happened']};
+const P=[
+{name:'Advanced Hair Growth Serum',short:'hair growth serum',concern:'Hair Thinning',img:'assets/serum.png',ordered:'Delivered on 12 Nov',tags:['25 ml','rosemary'],doctor:'Dermatologist',useWord:'nights applied',
+ steps:[{n:1,t:'Part your dry hair into sections and roll the serum directly onto your scalp.'},{n:2,t:'Massage gently with your fingertips for two minutes.'},{n:3,t:'Leave it on overnight. You do not need to wash it out.'}],
+ expect:[{w:'Weeks 1 to 4',t:'Your scalp feels healthier. Hair fall may not change yet, and this is normal.'},{w:'Weeks 6 to 8',t:'Hair fall reduces and you may see the first new baby hairs.'},{w:'Week 12 onwards',t:'Your hair looks denser if you use the serum every night.'}],
+ note:'Some people notice a little extra shedding in the first two to three weeks. This happens when weak hair makes way for new growth.',
+ routine:[{t:'Apply the serum on your scalp',d:'Use 4 to 5 rolls along your parting and the thinner areas.',when:'Night'},{t:'Massage for two minutes',d:'Use your fingertips in small circles, without pressing hard.',when:'Night'}],
+ metric:{label:'Strands lost per wash',unit:'strands',curve:[1,1.05,.98,.93,.88],honest:'Hair grows about 1 cm a month, so new growth takes a while to show in photos. Hair fall usually improves first, and visible density follows between weeks 8 and 12.',head:'Your hair fall has gone from about {a} to {b} strands per wash.',good:'That is a {p}% drop since you started, which is in line with what most people see by week {w}.',flat:'Your hair fall has not dropped much yet. This is common at week {w}, and most people see a clearer change between weeks 6 and 8.'},
+ onboard:HAIR_ON,checkin:[{id:'use',type:'num',sec:'YOUR ROUTINE',title:'How many nights did you apply the serum this week?',sub:'Results depend on regular use, so please be honest.',min:0,max:7,step:1,def:7,unit:'of 7 nights',tip:'Missing one or two nights is fine. If you missed more, we will help you build a routine that is easier to keep.'},{id:'m',type:'num',sec:'YOUR NUMBERS',title:'How many strands did you lose in your last wash?',sub:'Count the same way as you did at the start.',min:0,max:400,step:5,def:105,unit:'strands per wash',tip:'Collect the hair from the drain, your towel and your comb. Using the same method each week keeps the numbers comparable.'},HAIR_OBS,HAIR_SIDE,LIFE,{id:'photo',type:'photo',sec:'YOUR PHOTOS',title:'Take this week\'s photos.',sub:'Use the same spot, the same light and the same angles as your starting photos.',slots:['Top of your head, with your hair parted in the middle','Your front hairline, with your hair pulled back']}]},
+{name:'Biotin Hair Gummies (30)',short:'biotin gummies',concern:'Stage 1 Hair Loss',img:'assets/gummies.png',ordered:'Delivered on 2 Nov',tags:['30 pcs','biotin'],doctor:'Dermatologist',useWord:'days taken',
+ steps:[{n:1,t:'Chew one gummy a day, ideally after a meal.'},{n:2,t:'Take it at the same time every day so it becomes a habit.'},{n:3,t:'Eat a balanced diet with enough protein for the best results.'}],
+ expect:[{w:'Weeks 1 to 4',t:'Your body is building up nutrient levels, so you will not see a change yet.'},{w:'Weeks 6 to 8',t:'Your hair feels stronger and breaks less.'},{w:'Week 12 onwards',t:'Your hair looks healthier and fuller.'}],
+ note:'Please do not take more than one gummy a day. Taking more will not give faster results.',
+ routine:[{t:'Take one Biotin gummy',d:'Chew it after breakfast or lunch.',when:'Day'}],
+ metric:{label:'Strands lost per wash',unit:'strands',curve:[1,1,.97,.95,.92],honest:'Supplements work slowly because they support hair from the inside. Most people notice stronger hair around week 8, and a change in hair fall a little later.',head:'Your hair fall has gone from about {a} to {b} strands per wash.',good:'That is a {p}% drop since you started, which is a good sign for week {w}.',flat:'Your hair fall has stayed about the same. That is expected at week {w}, since gummies usually take 8 weeks or more to show a difference.'},
+ onboard:HAIR_ON,checkin:[{id:'use',type:'num',sec:'YOUR ROUTINE',title:'On how many days did you take a gummy this week?',sub:'Please be honest, it helps us read your results correctly.',min:0,max:7,step:1,def:7,unit:'of 7 days',tip:'If you keep forgetting, try keeping the pack next to where you eat breakfast.'},{id:'m',type:'num',sec:'YOUR NUMBERS',title:'How many strands did you lose in your last wash?',sub:'Count the same way as you did at the start.',min:0,max:400,step:5,def:115,unit:'strands per wash',tip:'Collect the hair from the drain, your towel and your comb.'},HAIR_OBS,{id:'side',type:'multi',sec:'HOW YOU FEEL',title:'Did you notice any of these this week?',opts:['Stomach discomfort or bloating','New acne breakouts','None of these']},LIFE,{id:'photo',type:'photo',sec:'YOUR PHOTOS',title:'Take this week\'s photos.',sub:'Use the same spot and light as your starting photos.',slots:['Top of your head, with your hair parted in the middle','Your front hairline, with your hair pulled back']}]},
+{name:'10% Urea Body Lotion',short:'body lotion',concern:'Mild to Moderate Dry Skin',img:'assets/lotion.png',ordered:'Delivered on 20 Nov',tags:['300 ml','10% urea'],doctor:'Dermatologist',useWord:'days applied',
+ steps:[{n:1,t:'Apply the lotion on clean, slightly damp skin right after your shower.'},{n:2,t:'Massage it in until it is absorbed, paying attention to dry patches.'},{n:3,t:'Apply again at night on areas that are very dry.'}],
+ expect:[{w:'Days 1 to 3',t:'Your skin feels softer and less tight.'},{w:'Weeks 1 to 2',t:'Flaking and rough patches start to reduce.'},{w:'Week 4 onwards',t:'Your skin stays smooth and hydrated through the day.'}],
+ note:'A slight tingle on cracked skin is common in the first few days and fades as the skin heals.',
+ routine:[{t:'Apply after your shower',d:'Use it on slightly damp skin, all over your body.',when:'Day'},{t:'Re-apply on dry patches',d:'Focus on your elbows, knees and shins.',when:'Night'}],
+ metric:{label:'Times you felt itchy each day',unit:'times a day',curve:[1,.8,.65,.55,.5],honest:'Dry skin responds quickly, but it comes back if you stop. Hot showers and winter air can undo progress, so steady daily use matters more than using a lot at once.',head:'You now feel itchy about {b} times a day, down from {a} when you started.',good:'That is {p}% less itching, which is what most people see by week {w}.',flat:'Your itching has not reduced much. If it stays the same next week, a doctor can check whether something else is causing it.'},
+ onboard:[{id:'where',type:'multi',sec:'YOUR CONCERN',title:'Where is your skin driest?',sub:'Select all the areas that bother you.',opts:['Arms and elbows','Legs and shins','Hands','Back','Knees']},{id:'feel',type:'single',sec:'YOUR CONCERN',title:'How does your skin feel on most days?',opts:['It feels slightly tight after a shower','It feels rough and looks flaky','It is itchy and I scratch often','It cracks and sometimes hurts']},{id:'since',type:'single',sec:'YOUR CONCERN',title:'When does it bother you?',opts:['Only in winter','It started a few months ago','It has been like this for over a year']},{id:'m',type:'num',sec:'YOUR STARTING POINT',title:'How many times a day do you feel the urge to scratch?',sub:'This becomes your starting number.',min:0,max:30,step:1,def:8,unit:'times a day',tip:'Think about a normal day, including the time after your shower and before you sleep.'},{id:'shower',type:'single',sec:'YOUR ROUTINE',title:'How do you usually shower?',sub:'Hot water is one of the most common causes of dry skin.',opts:['With hot water for more than 10 minutes','With hot water, but quickly','With lukewarm water','With cold water']},{id:'cond',type:'multi',sec:'YOUR HEALTH',title:'Have you been diagnosed with any of these?',opts:['Eczema','Psoriasis','Diabetes','A thyroid condition','None of these']},{id:'photo',type:'photo',sec:'YOUR STARTING POINT',title:'Take your starting photos.',sub:'Photograph your driest area in daylight, before applying anything.',slots:['Your driest area, close up','The same area from a little further away']}],
+ checkin:[{id:'use',type:'num',sec:'YOUR ROUTINE',title:'On how many days did you apply the lotion this week?',min:0,max:7,step:1,def:6,unit:'of 7 days',tip:'Applying it within three minutes of your shower locks in the most moisture.'},{id:'m',type:'num',sec:'YOUR NUMBERS',title:'How many times a day did you feel the urge to scratch?',sub:'Think about an average day this week.',min:0,max:30,step:1,def:4,unit:'times a day',tip:'Use the same kind of day as your starting number, such as a normal working day.'},{id:'obs',type:'single',sec:'WHAT YOU NOTICED',title:'How does the area feel when you run your hand over it?',opts:['It feels smooth','It feels slightly rough','It still feels rough','It is rough and still flaking']},{id:'side',type:'multi',sec:'HOW YOUR SKIN FEELS',title:'Did you notice any of these this week?',opts:['Stinging that lasted more than a few minutes','Redness or a rash','A sticky feeling on the skin','None of these']},{id:'photo',type:'photo',sec:'YOUR PHOTOS',title:'Take this week\'s photos.',sub:'Use the same area, angle and light as your first photos.',slots:['Your driest area, close up','The same area from a little further away']}]},
+{name:'20% Urea Foot Roll On',short:'foot roll on',concern:'Cracked & Rough Heels',img:'assets/rollon.png',ordered:'Delivered on 20 Nov',tags:['50 ml','20% urea'],doctor:'Dermatologist',useWord:'nights applied',
+ steps:[{n:1,t:'Wash your feet and dry them well.'},{n:2,t:'Roll it onto your heels and rough areas, then spread it evenly.'},{n:3,t:'Wear socks overnight for the best results.'}],
+ expect:[{w:'Week 1',t:'Your heels feel softer.'},{w:'Weeks 2 to 3',t:'Cracks begin to close and hurt less.'},{w:'Week 4 onwards',t:'Your heels stay smooth if you keep using it.'}],
+ note:'Please do not apply it on open wounds or cracks that are bleeding.',
+ routine:[{t:'Roll on your heels',d:'Apply on clean, dry feet before bed.',when:'Night'},{t:'Wear cotton socks',d:'Keep them on overnight to help it absorb.',when:'Night'}],
+ metric:{label:'Pain when walking, out of 10',unit:'out of 10',curve:[1,.85,.7,.6,.5],honest:'Deep cracks take three to four weeks to close. Walking barefoot or in open sandals slows healing, so wearing closed footwear helps.',head:'Your heel pain has gone from {a} to {b} out of 10.',good:'That is a {p}% improvement, which is on track for week {w}.',flat:'Your pain has not reduced much yet. If cracks are deep, a doctor can suggest extra care.'},
+ onboard:[{id:'deep',type:'single',sec:'YOUR CONCERN',title:'How deep are the cracks on your heels?',opts:['They are dry and rough, with no visible cracks','There are shallow lines','There are deep cracks','The cracks sometimes bleed']},{id:'m',type:'num',sec:'YOUR STARTING POINT',title:'How much do your heels hurt when you walk?',sub:'0 means no pain and 10 means it is very painful.',min:0,max:10,step:1,def:6,unit:'out of 10',tip:'Think about how it feels at the end of a normal day.'},{id:'stand',type:'single',sec:'YOUR ROUTINE',title:'How long are you on your feet each day?',opts:['Less than 2 hours','2 to 6 hours','More than 6 hours']},{id:'shoes',type:'multi',sec:'YOUR ROUTINE',title:'What do you usually wear on your feet?',opts:['Open sandals or chappals','Nothing, I walk barefoot at home','Closed shoes']},{id:'diab',type:'single',sec:'YOUR HEALTH',title:'Do you have diabetes?',sub:'Foot care needs extra attention with diabetes.',opts:['Yes','No','I am not sure']},{id:'photo',type:'photo',sec:'YOUR STARTING POINT',title:'Take your starting photos.',sub:'Photograph your heels in daylight.',slots:['The underside of your left heel','The underside of your right heel']}],
+ checkin:[{id:'use',type:'num',sec:'YOUR ROUTINE',title:'On how many nights did you apply it this week?',min:0,max:7,step:1,def:6,unit:'of 7 nights',tip:'Applying it before bed and wearing socks gives the best results.'},{id:'m',type:'num',sec:'YOUR NUMBERS',title:'How much do your heels hurt when you walk now?',min:0,max:10,step:1,def:3,unit:'out of 10',tip:'Think about the end of a normal day.'},{id:'obs',type:'single',sec:'WHAT YOU NOTICED',title:'How do the cracks look now?',opts:['They have closed','They look shallower','They look the same','They look deeper']},{id:'side',type:'multi',sec:'HOW YOUR FEET FEEL',title:'Did you notice any of these this week?',opts:['Bleeding from a crack','Redness or swelling','Stinging that lasted a long time','None of these']},{id:'photo',type:'photo',sec:'YOUR PHOTOS',title:'Take this week\'s photos.',sub:'Use the same angle and light as before.',slots:['The underside of your left heel','The underside of your right heel']}]}];
+const NOISE=[1,1.03,.99,1.01];
+class Component extends DCLogic{
+ state={screen:'intro',prev:[],p:0,query:'',mode:'onboard',qi:0,on:{},ci:{},photos:{},done:{},checked:false,scanFound:false,sheet:0};
+ go(s){this.setState(st=>({screen:s,prev:[...st.prev,st.screen]}));window.scrollTo(0,0);}
+ componentDidUpdate(_,ps){if(this.state.screen==='scan'&&ps.screen!=='scan'){clearTimeout(this.t);this.t=setTimeout(()=>this.setState({scanFound:true}),2400);}}
+ componentWillUnmount(){clearTimeout(this.t);clearTimeout(this.t2);}
+ base(){const pr=P[this.state.p];const q=pr.onboard.find(x=>x.id==='m');return this.state.on.m??q.def;}
+ hist(){const s=this.state,pr=P[s.p],b=this.base(),c=pr.metric.curve,uses=[null,7,6,7];
+  const h=[0,1,2,3].map(w=>({w,m:Math.round(b*c[w]*NOISE[w]),use:uses[w]}));
+  if(s.checked){const q=pr.checkin;h.push({w:4,m:s.ci.m??q.find(x=>x.id==='m').def,use:s.ci.use??q.find(x=>x.id==='use').def});}
+  return h;}
+ advice(){const s=this.state,pr=P[s.p],a=s.ci,cq=pr.checkin;const use=a.use??cq.find(x=>x.id==='use').def;const m=a.m??cq.find(x=>x.id==='m').def;const b=this.base();
+  const side=(a.side||[]).filter(x=>!/^None/.test(x));const home=()=>this.setState({screen:'home',prev:[]});const exp=()=>this.setState({sheet:1});
+  if(side.length||s.on.diab==='Yes')return{tag:'Let us check in',bg:'#FBEFE6',title:'Please speak to a doctor before you continue.',body:side.length?'You mentioned '+side[0].charAt(0).toLowerCase()+side[0].slice(1)+'. This can happen, but a doctor should take a look before you keep using the product.':'Because you have diabetes, a doctor should check your heels before you continue. This is a routine precaution.',steps:['Pause the product until you have spoken to a doctor.','Your answers and photos will be shared with the doctor, so the call will be quick.'],ctaLabel:'Talk to a doctor',cta:exp};
+  if(use<5)return{tag:'A small fix',bg:'#F3F2EB',title:'Using it more regularly will make the biggest difference.',body:'You used it on '+use+' of 7 '+pr.useWord.split(' ')[0]+' this week. Results depend on daily use, and missed days slow progress more than most people expect.',steps:['Set a daily reminder at a time that already fits your routine.','Keep the product somewhere you will see it, such as next to your toothbrush.','Read the usage steps again to check you are using the right amount.'],ctaLabel:s.reminder?'Reminder set for 10 pm':'Set a daily reminder',cta:()=>this.setState({reminder:true})};
+  if(m<=b*pr.metric.curve[4]*1.06)return{tag:'On track',bg:'#E6EFF8',title:'You are on track, so keep your routine the same.',body:'Your numbers this week match what we expect at week 4. The biggest changes usually show between weeks 6 and 12, so staying consistent now matters most.',steps:['Continue your routine exactly as you are doing it.','Your next check-in opens in 7 days.'],ctaLabel:'Back to my journey',cta:home};
+  return{tag:'Still early',bg:'#E6EFF8',title:'It is still early, and this is normal at week 4.',body:'Your numbers have not moved much yet. Many people see their first clear change between weeks 6 and 8, so please keep going for a few more weeks.',steps:['Continue using it every day.','If nothing changes by week 8, we will suggest a free chat with a doctor.'],ctaLabel:'Back to my journey',cta:home};}
+ renderVals(){const s=this.state,pr=P[s.p],sc=s.screen;const week=s.checked?5:4,day=s.checked?29:26;
+  const qs=s.mode==='onboard'?pr.onboard:pr.checkin,q=qs[s.qi],store=s.mode==='onboard'?'on':'ci';
+  const titles={activate:['Activate product',''],quiz:[s.mode==='onboard'?'About your concern':'Week 4 check-in',(s.qi+1)+' of '+qs.length],guide:['Product guide',''],result:['Your guidance',''],progress:['My progress','']};
+  const cur=s[store][q.id];const setA=v=>this.setState(st=>({[store]:{...st[store],[q.id]:v}}));
+  const excl=o=>/^(None|Nothing|I have not noticed)/.test(o);
+  const qOpts=(q.opts||[]).map(o=>{const sel=q.type==='multi'?(cur||[]).includes(o):cur===o;return{label:o,border:sel?'#00589B':'#E3E7EC',bg:sel?'#F2F7FC':'#fff',ring:sel?'#00589B':'#C4CBD4',fill:sel?'#00589B':'#fff',radius:q.type==='multi'?'6px':'50%',
+   pick:()=>{if(q.type==='multi'){let v=cur||[];v=v.includes(o)?v.filter(x=>x!==o):excl(o)?[o]:[...v.filter(x=>!excl(x)),o];setA(v);}else setA(o);}};});
+  const nv=cur??q.def;
+  const slots=(q.slots||[]).map((l,i)=>{const k=s.mode+'_'+i;return{label:l,has:!!s.photos[k],url:s.photos[k]||'',onFile:e=>{const f=e.target.files&&e.target.files[0];if(f){const u=URL.createObjectURL(f);this.setState(st=>({photos:{...st.photos,[k]:u}}));}}};});
+  const hasPhoto=slots.some(x=>x.has);
+  const ok=q.type==='multi'?(cur||[]).length>0:q.type==='single'?!!cur:true;
+  const last=s.qi===qs.length-1;
+  const nextLabel=q.type==='photo'&&!hasPhoto?'Skip photos for now':last?(s.mode==='onboard'?'Start my journey':'See my guidance'):'Continue';
+  const h=this.hist(),b=h[0].m,lm=h[h.length-1].m,cv=pr.metric.curve;
+  const vals=h.map(x=>x.m).concat(cv.map(c=>b*c*1.12),cv.map(c=>b*c*.9));const mx=Math.max(...vals)*1.05,mn=Math.min(...vals)*.9;
+  const X=w=>24+w*72,Y=v=>140-(v-mn)/(mx-mn)*120;
+  const ch={line:h.map(x=>X(x.w)+','+Y(x.m)).join(' '),exp:cv.map((c,w)=>X(w)+','+Y(b*c)).join(' '),band:cv.map((c,w)=>X(w)+','+Y(b*c*1.12)).concat(cv.map((c,w)=>X(w)+','+Y(b*c*.9)).reverse()).join(' '),
+   dots:h.map(x=>'M'+(X(x.w)-4)+' '+Y(x.m)+' a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0').join(' '),top:Math.round(mx),bot:Math.round(mn),xl:['Start','W1','W2','W3','W4']};
+  const pct=Math.round((b-lm)/b*100);const wk=h[h.length-1].w;const fill=t=>t.replace('{a}',b).replace('{b}',lm).replace('{p}',pct).replace('{w}',wk);
+  const good=lm<=b*cv[wk]*1.06&&pct>3;
+  const used=h.filter(x=>x.use!=null);const tot=used.reduce((a,x)=>a+x.use,0);
+  const pr2={head:fill(pr.metric.head),sub:fill(good?pr.metric.good:pr.metric.flat),dir:'Lower is better',useLine:'You used it on '+tot+' of the last '+used.length*7+' '+pr.useWord.split(' ')[0]+'. Using it on 6 or more each week gives the most reliable results.'};
+  const useBars=used.map(x=>({h:(x.use/7*52+4)+'px',c:x.use>=6?'#00589B':'#E8B04A',l:'W'+x.w}));
+  const compare=[{label:'Week 0',has:!!s.photos.onboard_0,url:s.photos.onboard_0||'',ph:'starting photo'},{label:s.checked?'Week 4':'Week 4 (after check-in)',has:!!s.photos.checkin_0,url:s.photos.checkin_0||'',ph:'this week\'s photo'}];
+  const routine=pr.routine.map((r,i)=>({...r,ring:s.done[i]?'#00589B':'#C4CBD4',fill:s.done[i]?'#00589B':'#fff',toggle:()=>this.setState(st=>({done:{...st.done,[i]:!st.done[i]}}))}));
+  const ql=s.query.trim().toLowerCase();const res=P.map((x,i)=>({...x,i})).filter(x=>!ql||(x.name+' '+x.concern).toLowerCase().includes(ql));
+  const pickP=i=>{this.setState({p:i,mode:'onboard',qi:0,on:{},done:{},checked:false,screen:'quiz',prev:['activate']});window.scrollTo(0,0);};
+  const sh=s.sheet;
+  return{showHeader:sc==='intro'||sc==='home',showBack:!!titles[sc],backTitle:(titles[sc]||[])[0],backMeta:(titles[sc]||[])[1],showSteps:sc==='quiz',stepPct:((s.qi+1)/qs.length*100)+'%',
+   back:()=>{if(sc==='quiz'&&s.qi>0)return this.setState({qi:s.qi-1});if(sc==='quiz'&&s.mode==='checkin')return this.setState({screen:'home',prev:[]});if(sc==='result'||(sc==='progress'&&s.prev.includes('result')))return this.setState({screen:'home',prev:[]});this.setState(st=>({screen:st.prev[st.prev.length-1]||'home',prev:st.prev.slice(0,-1)}));},
+   isIntro:sc==='intro',isActivate:sc==='activate',isScan:sc==='scan',isQuiz:sc==='quiz',isHome:sc==='home',isGuide:sc==='guide',isResult:sc==='result',isProgress:sc==='progress',
+   introPoints:[{n:1,t:'Activate your product.',d:'Scan your pack and tell us about your concern.'},{n:2,t:'Know what to expect.',d:'You get clear steps and an honest timeline for results.'},{n:3,t:'Check in every week.',d:'Track real numbers and photos, and get advice on what to do next.'}],
+   goActivate:()=>this.go('activate'),goScan:()=>{this.setState({scanFound:false});this.go('scan');},closeScan:()=>this.setState({screen:'activate',scanFound:false}),confirmScan:()=>pickP(0),scanFound:s.scanFound,scanning:!s.scanFound,
+   query:s.query,onQuery:e=>this.setState({query:e.target.value}),listTitle:ql?'Search results':'From your recent orders',results:res.map(x=>({...x,pick:()=>pickP(x.i)})),noResults:!!ql&&!res.length,
+   qv:{section:q.sec,title:q.title,sub:q.sub||'',isChoice:q.type==='single'||q.type==='multi',isNum:q.type==='num',isPhoto:q.type==='photo'},qOpts,slots,
+   num:{val:nv,unit:q.unit,tip:q.tip,minus:()=>setA(Math.max(q.min,nv-q.step)),plus:()=>setA(Math.min(q.max,nv+q.step))},
+   nextBg:ok?'#00589B':'#A9BED3',nextLabel,
+   nextQ:()=>{if(!ok)return;if(!last){this.setState({qi:s.qi+1});return window.scrollTo(0,0);}
+     if(s.mode==='onboard')this.setState({screen:'home',prev:[]});else this.setState({checked:true,screen:'result',prev:['home']});window.scrollTo(0,0);},
+   prod:{...pr,expectV:pr.expect.map((e,i)=>({...e,dot:i===0?'#00589B':'#9FBCD9'}))},week,day,journeyPct:(day/84*100)+'%',
+   checkinDue:!s.checked,checkinDone:s.checked,advice:this.advice(),ciCount:pr.checkin.length,
+   goCheckin:()=>{this.setState({mode:'checkin',qi:0,ci:{}});this.go('quiz');},goResult:()=>this.go('result'),goGuide:()=>this.go('guide'),goProgress:()=>this.go('progress'),
+   goHomeTab:()=>{if(['home','guide','result','progress'].includes(sc))this.setState({screen:'home',prev:[]});},
+   routine,routineLen:routine.length,doneCount:pr.routine.filter((_,i)=>s.done[i]).length,histCi:h.length-1,
+   metricLabel:pr.metric.label,lastM:lm,lastUse:h[h.length-1].use,deltaText:(pct>=0?pct+'% lower':(-pct)+'% higher')+' than at the start',deltaColor:pct>0?'#1E7B4F':'#B5651D',
+   pr:pr2,ch,useBars,compare,
+   sheetOpen:sh>0,sheetPick:sh===1,sheetCall:sh>1,openExpert:()=>this.setState({sheet:1}),closeExpert:()=>{clearTimeout(this.t2);this.setState({sheet:0});},
+   startCall:()=>{this.setState({sheet:2});clearTimeout(this.t2);this.t2=setTimeout(()=>this.setState(st=>st.sheet===2?{sheet:3}:null),2200);},startChat:()=>this.setState({sheet:4}),
+   callTitle:sh===2?'Connecting you to Dr. Neha':sh===3?'Dr. Neha is on the line':'Your message has been sent',
+   callSub:sh===2?'She is reviewing your check-ins and photos now. This usually takes less than a minute.':sh===3?'Your call has started. You are charged ₹30 per minute, and you can end the call at any time.':'Dr. Neha usually replies within 2 hours. You will find the conversation in Doctors, under Chats.',
+   callBtn:sh===2?'Cancel':sh===3?'End call':'Done'};}
+}
+</script>
+</body>
+</html>
